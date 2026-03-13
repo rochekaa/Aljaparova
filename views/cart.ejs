@@ -1,0 +1,59 @@
+<%- include('partials/header') %>
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Корзина | Alzhaparova</title>
+</head>
+<body>
+
+    <div class="container cart-page">
+        <h1>Ваша корзина</h1>
+        
+        <% if (items && items.length > 0) { %>
+            <div class="cart-grid">
+                <div class="cart-items">
+                    <% items.forEach(item => { %>
+                        <div class="cart-item">
+                            <img src="<%= item.image_url %>" width="100">
+                            <div class="item-details">
+                                <h3><%= item.name %></h3>
+                                <p class="price"><%= item.price %> ₽</p>
+                            </div>
+                            <input type="checkbox" class="pay-selector" data-price="<%= item.price %>">
+                        </div>
+                    <% }) %> 
+                    </div>
+
+                <div class="checkout-panel">
+                    <h3>Итого к оплате: <span id="total-amount">0</span> ₽</h3>
+                    <form action="/order/create" method="POST">
+                        <input type="hidden" name="amount" id="form-total">
+                        <button type="submit" class="btn-main" id="pay-btn" disabled>Оформить и оплатить</button>
+                    </form>
+                </div>
+            </div>
+        <% } else { %>
+            <p>Корзина пуста. Время заглянуть в <a href="/catalog">каталог</a>.</p>
+        <% } %>
+    </div>
+
+    <script>
+        const checkboxes = document.querySelectorAll('.pay-selector');
+        const totalDisplay = document.getElementById('total-amount');
+        const formTotal = document.getElementById('form-total');
+        const payBtn = document.getElementById('pay-btn');
+
+        checkboxes.forEach(cb => {
+            cb.addEventListener('change', () => {
+                let total = 0;
+                checkboxes.forEach(c => {
+                    if (c.checked) {
+                        total += parseFloat(c.getAttribute('data-price')) || 0;
+                    }
+                });
+                totalDisplay.innerText = total.toFixed(2);
+                formTotal.value = total.toFixed(2);
+                payBtn.disabled = total <= 0;
+            });
+        });
+    </script>
+<%- include('partials/footer') %>
+</body>

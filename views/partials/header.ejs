@@ -1,0 +1,22 @@
+<header>
+    <nav class="main-nav">
+        <div class="nav-left">
+            <a href="/" class="logo">ALZHAPAROVA</a>
+            <a href="/catalog">Ассортимент</a>
+            <a href="/quiz">Индивидуальный заказ (Опрос)</a>
+        </div>
+        
+        <div class="nav-right">
+            <% if (locals.userId) { %>
+                <a href="/cart" class="cart-icon">🛒 Корзина</a>
+                <a href="/profile">Мой Аккаунт</a>
+                <% if (locals.role === 'admin') { %>
+                    <a href="/admin" class="admin-link">Админ-панель</a>
+                <% } %>
+                <a href="/logout">Выход</a>
+            <% } else { %>
+                <a href="/login">Вход / Регистрация</a>
+            <% } %>
+        </div>
+    </nav>
+</header>

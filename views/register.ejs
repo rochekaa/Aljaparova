@@ -1,0 +1,13 @@
+<%- include('partials/header') %>
+<link rel="stylesheet" href="/css/style.css">
+<div class="auth-container">
+    <h2>Регистрация</h2>
+    <form action="/register" method="POST">
+        <input type="text" name="fio" placeholder="Ваше ФИО" required>
+        <input type="text" name="login" placeholder="Логин" required>
+        <input type="password" name="password" placeholder="Пароль" required>
+        <button type="submit" class="btn-main">Зарегистрироваться</button>
+    </form> 
+     <p>Есть аккаунт? <a href="/login">Войти</a></p>
+</div>
+<%- include('partials/footer') %>

@@ -1,0 +1,204 @@
+/* 1. Базовые настройки и "Прижим" футера */
+html, body {
+    height: 100%; /* Нужно для того, чтобы футер всегда был внизу */
+    margin: 0;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    background-color: #1a1a1a;
+    color: #f4f4f4;
+    display: flex;
+    flex-direction: column; /* Вертикальный стек: Шапка - Контент - Футер */
+}
+
+main, .container, .catalog-container, .profile-grid, .auth-container {
+    flex: 1 0 auto; /* Позволяет контенту занимать всё свободное место, выталкивая футер вниз */
+}
+
+footer {
+    flex-shrink: 0; /* Не дает футеру сжиматься */
+    padding: 30px;
+    background: #111;
+    border-top: 1px solid #333;
+    text-align: center;
+    color: #888;
+    font-size: 14px;
+}
+
+/* 2. Универсальная Шапка (main-nav) */
+.main-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background: #111;
+    border-bottom: 1px solid #d4af37;
+    position: sticky; /* Шапка всегда на виду при скролле */
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-left, .nav-right {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+    color: #d4af37;
+    text-decoration: none;
+    letter-spacing: 2px;
+    margin-right: 20px;
+}
+
+.main-nav a {
+    color: #f4f4f4;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.main-nav a:hover {
+    color: #d4af37;
+}
+
+/* 3. Кнопки и Акценты */
+.btn-main {
+    display: inline-block;
+    padding: 15px 40px;
+    border: 1px solid #d4af37;
+    color: #d4af37;
+    text-decoration: none;
+    transition: 0.3s;
+    background: transparent;
+    cursor: pointer;
+}
+
+.btn-main:hover {
+    background: #d4af37;
+    color: #1a1a1a;
+}
+
+.admin-link {
+    color: #ff4d4d !important;
+    border: 1px solid #ff4d4d;
+    padding: 5px 12px;
+    border-radius: 3px;
+}
+
+.admin-link:hover {
+    background: #ff4d4d;
+    color: #fff !important;
+}
+
+/* 4. Формы и Авторизация */
+.auth-container {
+    max-width: 400px;
+    margin: 60px auto;
+    padding: 40px;
+    background: #222;
+    border: 1px solid #333;
+    text-align: center;
+}
+
+.auth-container input, .auth-container textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    background: #111;
+    border: 1px solid #444;
+    color: white;
+    box-sizing: border-box;
+}
+
+/* 5. Каталог и Сетка */
+.catalog-container {
+    display: flex;
+    padding: 40px 5%;
+    gap: 40px;
+}
+
+.sidebar {
+    width: 200px;
+    flex-shrink: 0;
+}
+
+.sidebar ul { list-style: none; padding: 0; }
+.sidebar a {
+    display: block;
+    padding: 10px 0;
+    color: #888;
+    text-decoration: none;
+    border-bottom: 1px solid #222;
+}
+
+.sidebar a.active { color: #d4af37; font-weight: bold; }
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    width: 100%;
+}
+
+.product-card {
+    background: #222;
+    border: 1px solid #333;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-img {
+    height: 350px;
+    background-size: cover;
+    background-position: center;
+}
+
+.product-info { padding: 20px; text-align: center; flex-grow: 1; }
+
+/* 6. Корзина */
+.cart-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    padding: 40px 5%;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: #222;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 1px solid #333;
+}
+
+.checkout-panel {
+    background: #1a1a1a;
+    padding: 30px;
+    border: 1px solid #d4af37;
+    position: sticky;
+    top: 100px;
+}
+
+/* 7. Профиль и Таблицы */
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 50px;
+    padding: 40px 5%;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th { color: #d4af37; text-align: left; padding: 10px; border-bottom: 2px solid #333; }
+td { padding: 15px 10px; border-bottom: 1px solid #222; }

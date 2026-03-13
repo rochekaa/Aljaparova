@@ -1,0 +1,122 @@
+<%- include('partials/header') %>
+<link rel="stylesheet" href="/css/style.css">
+
+<style>
+    :root { --gold: #d4af37; --dark: #111; }
+    .quiz-container { max-width: 800px; margin: 50px auto; background: #1a1a1a; padding: 40px; border: 1px solid #333; color: #fff; }
+    .quiz-step { display: none; }
+    .quiz-step.active { display: block; animation: fadeIn 0.4s ease; }
+    
+    /* Прогресс-бар */
+    .progress-wrapper { margin-bottom: 30px; background: #333; height: 4px; border-radius: 2px; }
+    .progress-inner { background: var(--gold); height: 100%; width: 20%; transition: 0.3s; }
+
+    .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 25px 0; }
+    .option-card { 
+        border: 1px solid #444; padding: 25px; cursor: pointer; transition: 0.3s; 
+        text-align: center; background: #222; font-weight: 300;
+    }
+    .option-card:hover { border-color: var(--gold); background: #282828; transform: translateY(-3px); }
+    
+    .promo-text { color: var(--gold); font-size: 0.9rem; margin-bottom: 10px; display: block; text-transform: uppercase; letter-spacing: 1px; }
+    h3 { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 10px; }
+    .subtitle { color: #888; margin-bottom: 20px; font-size: 0.95rem; }
+
+    .btn-next { background: var(--gold); color: #000; border: none; padding: 12px 30px; cursor: pointer; font-weight: bold; }
+    input[type="text"], input[type="tel"], textarea { 
+        width: 100%; padding: 15px; background: #222; border: 1px solid #444; color: #fff; margin-bottom: 15px; 
+    }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+
+<div class="quiz-container shadow-lg">
+    <div class="progress-wrapper">
+        <div class="progress-inner" id="progressBar"></div>
+    </div>
+
+    <form id="quizForm" action="/quiz/submit" method="POST">
+        
+        <div class="quiz-step active" id="step1">
+            <span class="promo-text">Индивидуальный подход</span>
+            <h3>Что мы создадим для вас?</h3>
+            <p class="subtitle">Alzhaparova — это кастомизация каждой детали под ваш интерьер.</p>
+            <div class="options-grid">
+                <div class="option-card" onclick="setVal('type', 'Освещение (Лампы/Люстры)', 1)">Световой дизайн (Лампы/Люстры)</div>
+                <div class="option-card" onclick="setVal('type', 'Посуда из глины', 1)">Авторская керамика</div>
+                <div class="option-card" onclick="setVal('type', 'Мебель под заказ', 1)">Эксклюзивная мебель</div>
+                <div class="option-card" onclick="setVal('type', 'Декор дома', 1)">Предметы декора</div>
+            </div>
+            <input type="hidden" name="type" id="type">
+        </div>
+
+        <div class="quiz-step" id="step2">
+            <span class="promo-text">Качество материалов</span>
+            <h3>Выберите основу изделия</h3>
+            <div class="options-grid">
+                <div class="option-card" onclick="setVal('material', 'Натуральная глина', 2)">Натуральная глина</div>
+                <div class="option-card" onclick="setVal('material', 'Металл и Стекло', 2)">Индустриальный металл</div>
+                <div class="option-card" onclick="setVal('material', 'Массив дерева', 2)">Благородное дерево</div>
+                <div class="option-card" onclick="setVal('material', 'Премиальный текстиль', 2)">Текстиль ручной работы</div>
+            </div>
+            <input type="hidden" name="material" id="material">
+        </div>
+
+        <div class="quiz-step" id="step3">
+            <span class="promo-text">Дизайн-сопровождение</span>
+            <h3>В каком стиле ваш интерьер?</h3>
+            <p class="subtitle">Мы разработаем дизайн вместе, чтобы вещь идеально "вписалась".</p>
+            <div class="options-grid">
+                <div class="option-card" onclick="setVal('style', 'Минимализм', 3)">Минимализм</div>
+                <div class="option-card" onclick="setVal('style', 'Лофт', 3)">Лофт</div>
+                <div class="option-card" onclick="setVal('style', 'Современная классика', 3)">Классика</div>
+                <div class="option-card" onclick="setVal('style', 'Эко-стиль', 3)">Эко / Органический</div>
+            </div>
+            <input type="hidden" name="style" id="style">
+        </div>
+
+        <div class="quiz-step" id="step4">
+            <span class="promo-text">Ваши условия</span>
+            <h3>Когда вам нужен готовый объект?</h3>
+            <div class="options-grid">
+                <div class="option-card" onclick="setVal('urgency', 'Нужно срочно', 4)">Срочно (до 2 недель)</div>
+                <div class="option-card" onclick="setVal('urgency', 'Готов ждать шедевр', 4)">Готов ждать (от 1 месяца)</div>
+            </div>
+            <input type="hidden" name="urgency" id="urgency">
+        </div>
+
+        <div class="quiz-step" id="step5">
+            <h3>Финальный штрих</h3>
+            <p class="subtitle">Почему Alzhaparova? Мы работаем без посредников, поэтому <b>авторская мебель у нас на 20% дешевле</b>, чем в премиум-салонах при том же качестве.</p>
+            
+            <div class="mb-3">
+                <input type="text" name="clientName" placeholder="Ваше имя" required>
+                <input type="tel" name="phone" placeholder="Контактный телефон" required>
+                <textarea name="comment" placeholder="Любые пожелания или размеры (необязательно)"></textarea>
+            </div>
+
+            <div style="background: #222; padding: 15px; border-left: 3px solid var(--gold); margin-bottom: 20px;">
+                <small style="color: #aaa;">Нажимая кнопку, вы получаете бесплатную консультацию ведущего дизайнера по вашему эскизу.</small>
+            </div>
+
+            <button type="submit" class="btn-next w-100">Получить расчет стоимости</button>
+        </div>
+
+    </form>
+</div>
+
+<script>
+    function setVal(id, value, currentStep) {
+        document.getElementById(id).value = value;
+        
+        // Переключение шага
+        document.getElementById('step' + currentStep).classList.remove('active');
+        document.getElementById('step' + (currentStep + 1)).classList.add('active');
+        
+        // Обновление прогресс-бара
+        const progress = (currentStep + 1) * 20;
+        document.getElementById('progressBar').style.width = progress + '%';
+    }
+</script>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,21 @@
+{
+  "name": "alzhaparova-decor",
+  "version": "1.0.0",
+  "description": "Иммерсивная среда кастомизации текстильного декора",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "body-parser": "^1.20.4",
+    "ejs": "^3.1.10",
+    "express": "^4.22.1",
+    "express-session": "^1.19.0",
+    "nodemailer": "^8.0.2",
+    "sqlite3": "^5.1.7"
+  }
+}

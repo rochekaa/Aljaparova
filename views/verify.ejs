@@ -1,0 +1,29 @@
+<%- include('partials/header') %>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-body">
+                    <h2 class="text-center mb-4">Подтверждение почты</h2>
+                    <p class="text-muted text-center">Мы отправили код на адрес: <strong><%= email %></strong></p>
+                    
+                    <form action="/verify" method="POST">
+                        <input type="hidden" name="email" value="<%= email %>">
+                        <div class="mb-3">
+                            <label for="code" class="form-label">Введите 6-значный код</label>
+                            <input type="text" name="code" id="code" class="form-control form-control-lg text-center" maxlength="6" placeholder="000000" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Подтвердить аккаунт</button>
+                    </form>
+                    
+                    <div class="mt-3 text-center">
+                        <a href="/register" class="small text-decoration-none">Вернуться к регистрации</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

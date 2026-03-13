@@ -1,0 +1,264 @@
+<%- include('partials/header') %>
+<link rel="stylesheet" href="/css/style.css">
+<style>
+    /* Уникальные стили специально для этой страницы */
+    .az-profile-view {
+        padding: 60px 5%;
+        animation: azFadeIn 0.8s ease-out;
+    }
+
+    /* Сетка профиля */
+    .az-grid-layout {
+        display: grid;
+        grid-template-columns: 350px 1fr;
+        gap: 40px;
+        align-items: start;
+    }
+
+    /* Карточка с данными пользователя */
+    .az-account-card {
+        background: #222;
+        border: 1px solid #333;
+        padding: 40px 30px;
+        position: sticky;
+        top: 120px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .az-avatar-container {
+        position: relative;
+        display: inline-block;
+        margin-bottom: 25px;
+    }
+
+    .az-avatar-image {
+        border-radius: 50%;
+        border: 2px solid #d4af37;
+        padding: 5px;
+        transition: transform 0.3s ease;
+    }
+
+    .az-avatar-image:hover {
+        transform: scale(1.05);
+    }
+
+    .az-role-label {
+        font-size: 10px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #d4af37;
+        border: 1px solid #d4af37;
+        padding: 4px 12px;
+        display: inline-block;
+        margin-bottom: 30px;
+    }
+
+    /* Кастомные поля ввода */
+    .az-input-group {
+        text-align: left;
+        margin-bottom: 20px;
+    }
+
+    .az-input-label {
+        display: block;
+        font-size: 11px;
+        color: #888;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+        letter-spacing: 1px;
+    }
+
+    .az-custom-input {
+        width: 100%;
+        background: #111 !important;
+        border: 1px solid #444 !important;
+        color: #fff !important;
+        padding: 12px 15px !important;
+        font-family: 'Montserrat', sans-serif;
+        transition: 0.3s;
+        box-sizing: border-box;
+    }
+
+    .az-custom-input:focus {
+        border-color: #d4af37 !important;
+        outline: none;
+        box-shadow: 0 0 10px rgba(212, 175, 55, 0.1);
+    }
+
+    /* Секция заказов */
+    .az-orders-wrapper {
+        background: #1a1a1a;
+    }
+
+    .az-section-title {
+        font-family: 'Georgia', serif;
+        font-size: 28px;
+        color: #d4af37;
+        margin-bottom: 30px;
+        letter-spacing: 1px;
+        border-left: 3px solid #d4af37;
+        padding-left: 20px;
+    }
+
+    /* Стилизация таблицы */
+    .az-history-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #222;
+        border: 1px solid #333;
+    }
+
+    .az-history-table th {
+        background: #111;
+        color: #d4af37;
+        text-transform: uppercase;
+        font-size: 12px;
+        padding: 20px;
+        text-align: left;
+        letter-spacing: 1px;
+    }
+
+    .az-history-table td {
+        padding: 20px;
+        border-bottom: 1px solid #333;
+        font-size: 14px;
+        color: #ccc;
+    }
+
+    .az-history-table tr:hover {
+        background: #282828;
+    }
+
+    .az-status-pill {
+        display: inline-block;
+        padding: 5px 10px;
+        font-size: 11px;
+        text-transform: uppercase;
+        border-radius: 2px;
+        background: rgba(212, 175, 55, 0.1);
+        color: #d4af37;
+        border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    /* Кнопки */
+    .az-btn-update {
+        width: 100%;
+        margin-top: 10px;
+        letter-spacing: 2px;
+        font-weight: bold;
+    }
+
+    .az-logout-link {
+        display: inline-block;
+        margin-top: 25px;
+        color: #ff4d4d;
+        text-decoration: none;
+        font-size: 12px;
+        text-transform: uppercase;
+        opacity: 0.7;
+        transition: 0.3s;
+    }
+
+    .az-logout-link:hover {
+        opacity: 1;
+        letter-spacing: 2px;
+    }
+
+    @keyframes azFadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Адаптивность */
+    @media (max-width: 992px) {
+        .az-grid-layout { grid-template-columns: 1fr; }
+        .az-account-card { position: static; }
+    }
+</style>
+
+<main class="az-profile-view">
+    <div class="az-grid-layout">
+        
+        <aside class="az-account-card">
+            <div class="az-avatar-container">
+                <img src="https://ui-avatars.com/api/?name=<%= user.fio %>&background=d4af37&color=111&size=128&bold=true" 
+                     class="az-avatar-image" width="120" height="120">
+            </div>
+            
+            <h3 style="margin: 0 0 10px 0; font-family: 'Georgia', serif;"><%= user.fio %></h3>
+            <div class="az-role-label">
+                <%= user.role === 'admin' ? 'Administrator' : 'Premium Client' %>
+            </div>
+
+            <form action="/profile/update" method="POST">
+                <div class="az-input-group">
+                    <label class="az-input-label">Полное имя</label>
+                    <input type="text" name="fio" class="az-custom-input" value="<%= user.fio %>" required>
+                </div>
+                
+                <div class="az-input-group">
+                    <label class="az-input-label">Логин</label>
+                    <input type="text" name="login" class="az-custom-input" value="<%= user.login %>" required>
+                </div>
+
+                <div class="az-input-group">
+                    <label class="az-input-label">Электронная почта</label>
+                    <input type="email" name="email" class="az-custom-input" value="<%= user.email %>" required>
+                </div>
+
+                <div class="az-input-group">
+                    <label class="az-input-label">Новый пароль</label>
+                    <input type="password" name="password" class="az-custom-input" placeholder="••••••••">
+                </div>
+
+                <button type="submit" class="btn-main az-btn-update">Обновить профиль</button>
+            </form>
+
+            <a href="/logout" class="az-logout-link">Выйти из системы</a>
+        </aside>
+
+        <section class="az-orders-wrapper">
+            <h2 class="az-section-title">История ваших заказов</h2>
+
+            <% if (orders && orders.length > 0) { %>
+                <div style="overflow-x: auto;">
+                    <table class="az-history-table">
+                        <thead>
+                            <tr>
+                                <th>Номер</th>
+                                <th>Дата оформления</th>
+                                <th>Сумма</th>
+                                <th>Статус</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% orders.forEach(order => { %>
+                                <tr>
+                                    <td style="font-weight: bold; color: #d4af37;">#<%= order.id %></td>
+                                    <td><%= new Date(order.created_at).toLocaleDateString('ru-RU') %></td>
+                                    <td><%= order.total_price.toLocaleString() %> ₸</td>
+                                    <td>
+                                        <span class="az-status-pill">
+                                            <%= order.status %>
+                                        </span>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            <% } else { %>
+                <div style="padding: 100px 20px; text-align: center; border: 1px dashed #444;">
+                    <p style="color: #666; margin-bottom: 30px; text-transform: uppercase; letter-spacing: 2px;">
+                        Ваш список заказов пока пуст
+                    </p>
+                    <a href="/catalog" class="btn-main">Перейти к коллекциям</a>
+                </div>
+            <% } %>
+        </section>
+
+    </div>
+</main>
+
+<%- include('partials/footer') %>
